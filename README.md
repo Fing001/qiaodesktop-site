@@ -8,7 +8,7 @@
 | --- | --- |
 | `index.html` | **英文首页（默认）**：`/` 即英文版，产品介绍、在线演示、功能、VIP 与下载入口 |
 | `zh/index.html` | **中文首页**：`/zh/`，内容与英文版一一对应，仅文案与 meta 不同 |
-| `contact/index.html` | **英文联系 / 反馈页**：`/contact/`，含 `contact@qiaodesktop.com` 邮箱入口，本页加载腾讯在线咨询挂件 |
+| `contact/index.html` | **英文联系 / 反馈页**：`/contact/`，含 `contact@qiaodesktop.com` 邮箱入口 |
 | `zh/contact/index.html` | **中文联系 / 反馈页**：`/zh/contact/`，邮箱入口同上 |
 | `privacy/index.html` | **英文隐私政策**：`/privacy/`，覆盖桌面程序与本站；**不加载任何第三方脚本** |
 | `zh/privacy/index.html` | **中文隐私政策**：`/zh/privacy/`，与英文版结构一一对应 |
@@ -88,8 +88,7 @@ python -m http.server 8000
 
 ## 说明
 
-腾讯在线咨询挂件（`trtc.io/knocket-sdk`）**只在联系页加载**，首页不加载。实测该 SDK 未压缩 3.06 MB
-（gzip 后约 1 MB），会把 `load` 从 1.5 s 拖到 2.9 s，并在主线程产生 512 ms 长任务，所以不要把它放回首页。
+全站不加载任何第三方脚本（此前联系页的腾讯在线咨询挂件已于 2026-12-14 移除）。
 
 本仓库仅包含官网静态页面源码，巧桌面客户端的源代码不在本仓库。
 
