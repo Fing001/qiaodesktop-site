@@ -19,7 +19,7 @@
 // ════════════════════════════════════════════════════════════════════
 
 // 🔴 每次发版只改这个常量区（改完 git push，Cloudflare 自动重新部署）
-const LATEST = "1.2.1.0";
+const LATEST = "1.2.2.0";
 const DOWNLOAD_URL = "https://www.qiaodesktop.com/";
 
 // 更新包分发（2026-11-09 起三源）：同一个包传三处，sha256/size 同一份。
@@ -38,12 +38,12 @@ const DOWNLOAD_URL = "https://www.qiaodesktop.com/";
 //      而该对象未设公共读（403）⇒ 官网下载按钮整整一个版本都是坏链接（1.1.7.0 修）。
 const SRC_GH = 0, SRC_R2 = 1, SRC_CN = 2;
 const PKG_URLS = [
-  "https://github.com/Fing001/qiaodesktop-releases/releases/download/v1.2.1.0/QiaoDesktop.exe.lzma", // GitHub Releases
-  "https://dl.qiaodesktop.com/QiaoDesktop.exe.lzma?v=1.2.1.0", // Cloudflare R2
-  "https://qiaodesktop-dl.oss-cn-shenzhen.aliyuncs.com/QiaoDesktop.exe.lzma?v=1.2.1.0", // 阿里云 OSS（深圳）
+  "https://github.com/Fing001/qiaodesktop-releases/releases/download/v1.2.2.0/QiaoDesktop.exe.lzma", // GitHub Releases
+  "https://dl.qiaodesktop.com/QiaoDesktop.exe.lzma?v=1.2.2.0", // Cloudflare R2
+  "https://qiaodesktop-dl.oss-cn-shenzhen.aliyuncs.com/QiaoDesktop.exe.lzma?v=1.2.2.0", // 阿里云 OSS（深圳）
 ];
-const PKG_SHA256 = "44C0A606DF0DC4E62A1423240DEE7E2F92FFA135EA3776DA1829791059A6A2A2"; // 包 sha256（大写十六进制）；空 = 跳过校验（仅调试用，正式发版必填）
-const PKG_SIZE = 1154050;    // 包字节数；0 = 跳过 size 校验
+const PKG_SHA256 = "F3632A612528D97E5A10FBECE59EE23800D1B1047E79B4E8FD6FCF976BBDB607"; // 包 sha256（大写十六进制）；空 = 跳过校验（仅调试用，正式发版必填）
+const PKG_SIZE = 1154179;    // 包字节数；0 = 跳过 size 校验
 
 // 官网下载入口的物料（2026-10-28 新增）—— 给「人」点的，与上面给客户端用的 PKG_URLS 分开维护。
 //   [0] GitHub Releases —— 发布物料原址（exe 与 .lzma 同目录，附 README/CHANGELOG）
@@ -52,9 +52,9 @@ const PKG_SIZE = 1154050;    // 包字节数；0 = 跳过 size 校验
 //   ⚠️ 不做跨类型回退（exe 未上传时不悄悄塞给用户一个 .lzma）：宁可 302 到一个 404，
 //      也不让用户下到与按钮描述不符的文件。
 const EXE_URLS = [
-  "https://github.com/Fing001/qiaodesktop-releases/releases/download/v1.2.1.0/QiaoDesktop.exe", // GitHub Releases
-  "https://dl.qiaodesktop.com/QiaoDesktop.exe?v=1.2.1.0", // Cloudflare R2
-  "https://qiaodesktop-dl.oss-cn-shenzhen.aliyuncs.com/QiaoDesktop.exe?v=1.2.1.0", // 阿里云 OSS（深圳）
+  "https://github.com/Fing001/qiaodesktop-releases/releases/download/v1.2.2.0/QiaoDesktop.exe", // GitHub Releases
+  "https://dl.qiaodesktop.com/QiaoDesktop.exe?v=1.2.2.0", // Cloudflare R2
+  "https://qiaodesktop-dl.oss-cn-shenzhen.aliyuncs.com/QiaoDesktop.exe?v=1.2.2.0", // 阿里云 OSS（深圳）
 ];
 
 export default {
